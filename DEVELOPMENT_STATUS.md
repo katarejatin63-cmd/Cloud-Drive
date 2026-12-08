@@ -18,7 +18,8 @@
 - **TypeScript & Production Build**: `npm run typecheck` and `npm run build` (`scripts/build-electron.mjs` + `vite build`) pass with exit code `0`.
 - **Electron Desktop UI & IPC Smoke Test**: Verified window creation, sandboxed preload bridge, SQLite persistence, Windows DPAPI (`safeStorage`) roundtrip encryption, and navigation across `Dashboard`, `My Drives`, `Mount Manager`, and `Settings`.
 - **WinFsp & Rclone Detection**: Detected WinFsp `2.2.26323.ada6de1` (`WinFsp.Launcher` running) and official `rclone v1.76.0` (installed via `winget` `Rclone.Rclone`).
-- **WinFsp + Rclone Mount/Unmount Probe**: Verified mounting onto drive `Z:`, reading a test file through the mounted filesystem, and gracefully unmounting `Z:` via authenticated Rclone RC `core/quit` (`HTTP 200`).
+- **WinFsp + Rclone Mount/Unmount Probe**: Verified mounting onto drive `Z:`, reading a test file through the mounted filesystem, keeping detached `rclone mount` alive after parent process exit, and gracefully unmounting `Z:` via authenticated Rclone RC `core/quit` (`HTTP 200`).
+- **System Tray & Background Mount Persistence**: Added Windows System Tray (`closeToTray` enabled by default) and detached `rclone` background sessions (`keepMountsOnExit` enabled by default) with DPAPI-encrypted SQLite `mount_sessions` re-adoption on relaunch.
 - **Unconfigured OAuth Guard**: Confirmed `connectGoogleAccount` rejects cleanly when no `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` is configured (no simulated authentication).
 
 ## Remaining Manual Step for Full Phase 1 Sign-Off

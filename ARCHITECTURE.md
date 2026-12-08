@@ -16,13 +16,13 @@
 | Service | File | Responsibility |
 | --- | --- | --- |
 | `CryptoService` | `electron/services/cryptoService.ts` | Encrypts/decrypts OAuth tokens & client secrets via Windows DPAPI (`safeStorage`) |
-| `DatabaseService` | `electron/services/databaseService.ts` | SQLite (`node:sqlite`, WAL mode) persistence for settings, accounts, 64-bit storage quotas, mounts, and logs |
+| `DatabaseService` | `electron/services/databaseService.ts` | SQLite (`node:sqlite`, WAL mode) persistence for settings, accounts, 64-bit storage quotas, mounts, encrypted detached `mount_sessions`, and logs |
 | `LoggerService` | `electron/services/loggerService.ts` | Redacts sensitive tokens, writes rotating file logs (`<userData>/logs/clouddrive.log`), persists SQLite logs, and streams to UI |
-| `SettingsService` | `electron/services/settingsService.ts` | Loads `.env` & SQLite settings, manages cache directory/limits, startup flag, custom Rclone path, and encrypted OAuth credentials |
+| `SettingsService` | `electron/services/settingsService.ts` | Loads `.env` & SQLite settings, manages tray/background-exit behavior, cache directory/limits, startup flag, custom Rclone path, and encrypted OAuth credentials |
 | `EnvironmentService` | `electron/services/environmentService.ts` | Probes WinFsp registry/DLL/service, priority-ordered Rclone binaries, Windows drive letters (`Win32_LogicalDisk`), and `C:` free space |
 | `AuthService` | `electron/services/authService.ts` | Google OAuth 2.0 Desktop PKCE + `127.0.0.1` ephemeral loopback flow, DPAPI token persistence, automatic refresh, and revocation |
 | `StorageService` | `electron/services/storageService.ts` | Queries Google Drive API v3 `about` (`user`, `storageQuota`) handling 5 TB+ and unlimited Workspace quotas |
-| `MountService` | `electron/services/mountService.ts` | Manages isolated `<userData>/rclone/rclone.conf`, spawns `rclone mount` with VFS flags & authenticated RC port, reconciles existing mounts, and unmounts gracefully via `core/quit` |
+| `MountService` | `electron/services/mountService.ts` | Manages isolated `<userData>/rclone/rclone.conf`, spawns detached `rclone mount` with `--log-file` & authenticated RC port, persists DPAPI-encrypted RC sessions so drives survive UI exit, re-adopts running mounts on relaunch, and unmounts gracefully via `core/quit` |
 
 ## Cloud-First Rclone VFS Configuration
 

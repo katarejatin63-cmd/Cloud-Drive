@@ -5,6 +5,7 @@ CloudDrive is a Windows desktop application that mounts Google Drive storage as 
 ## Key Capabilities
 
 - **Virtual Drive Mounting**: Mount Google Drive onto any available Windows drive letter (`D:`–`Z:`), avoiding conflicts with already-assigned letters (`C:`, `G:`, etc.).
+- **Persistent Background Mounts & System Tray**: Mounted drives run via detached `rclone` processes and stay mounted in Windows File Explorer even if you close the CloudDrive window to the Windows System Tray or quit the CloudDrive UI completely. Reopening CloudDrive automatically re-adopts active background mounts for status monitoring and clean unmounting.
 - **Cloud-First Streaming**: Uses Rclone VFS caching (`--vfs-cache-mode writes` by default with configurable `--vfs-cache-max-size`) so files stay in Google Drive and only temporarily cache active reads/writes—supporting multi-terabyte (5 TB+) Google Drive accounts without downloading the full Drive locally.
 - **Google OAuth 2.0 Desktop Flow**: Uses PKCE + local loopback `http://127.0.0.1:<port>/callback` in the Electron main process. Refresh tokens and OAuth client secrets are encrypted at rest via Windows DPAPI (`safeStorage`).
 - **Four Core Views**:
