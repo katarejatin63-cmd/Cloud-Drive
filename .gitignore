@@ -1,0 +1,14 @@
+node_modules/
+dist/
+dist-electron/
+release/
+*.exe
+.env
+.env.local
+*.log
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+resources/bin/*.exe
+!resources/bin/.gitkeep

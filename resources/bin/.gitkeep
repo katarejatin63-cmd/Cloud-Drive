@@ -1,0 +1,2 @@
+# Place an optional bundled Windows x64 rclone.exe binary here (resources/bin/rclone.exe).
+# CloudDrive checks bundled, custom-configured, and system PATH rclone binaries in priority order.

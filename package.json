@@ -1,0 +1,73 @@
+{
+  "name": "clouddrive",
+  "version": "0.1.0",
+  "private": true,
+  "description": "CloudDrive — Mount Google Drive as a native Windows virtual drive powered by Rclone and WinFsp.",
+  "author": "CloudDrive",
+  "main": "dist-electron/electron/main.js",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "build:electron": "node scripts/build-electron.mjs",
+    "build:renderer": "vite build",
+    "build": "npm run build:electron && npm run build:renderer",
+    "package:exe": "npm run build && electron-builder --win portable --x64",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.electron.json --noEmit",
+    "preview": "npm run build && electron ."
+  },
+  "build": {
+    "appId": "com.clouddrive.desktop",
+    "productName": "CloudDrive",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "dist-electron/**/*",
+      "package.json",
+      "!**/*.map"
+    ],
+    "extraResources": [
+      {
+        "from": "resources/bin",
+        "to": "bin",
+        "filter": [
+          "**/*"
+        ]
+      },
+      {
+        "from": "resources/icon.png",
+        "to": "icon.png"
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "signAndEditExecutable": false,
+      "artifactName": "CloudDrive.exe"
+    },
+    "portable": {
+      "artifactName": "CloudDrive.exe"
+    }
+  },
+  "dependencies": {
+    "lucide-react": "^0.511.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "@vitejs/plugin-react": "^4.5.0",
+    "electron": "^36.3.2",
+    "electron-builder": "^26.8.1",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5"
+  }
+}
